@@ -3,7 +3,7 @@ import {
   useState,
 } from "react";
 
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 import googleIcon from "../../../../assets/auth/google.svg";
 import yandexIcon from "../../../../assets/auth/yandex.svg";
@@ -18,6 +18,8 @@ import type {
 import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
+  const navigate = useNavigate();
+
   const {
     login,
     isLoading,
@@ -25,7 +27,6 @@ export function LoginForm() {
   } = useLogin();
 
   const [validationError, setValidationError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>,
@@ -48,7 +49,6 @@ export function LoginForm() {
     }
 
     setValidationError("");
-    setSuccessMessage("");
 
     const requestData: LoginRequest = {
       email: values.email,
@@ -58,7 +58,12 @@ export function LoginForm() {
     const tokens = await login(requestData, values.remember);
 
     if (tokens) {
-      setSuccessMessage("Вход выполнен. Сессия сохранена.");
+      navigate(
+        "/dashboard",
+        {
+          replace: true,
+        },
+      );
     }
   }
 
@@ -129,12 +134,6 @@ export function LoginForm() {
         {displayedError && (
           <p className={styles.error} role="alert">
             {displayedError}
-          </p>
-        )}
-
-        {successMessage && (
-          <p className={styles.success} role="status">
-            {successMessage}
           </p>
         )}
 

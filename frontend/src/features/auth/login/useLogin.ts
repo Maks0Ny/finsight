@@ -18,22 +18,27 @@ export function useLogin() {
     setIsLoading(true);
     setError("");
 
-    try {
+    try 
+    {
       const tokens = await loginUser(data);
       saveAuthTokens(tokens, remember);
       return tokens;
-    } catch (loginError) {
+    } 
+    catch (loginError) {
       if (
         loginError instanceof ApiError &&
         loginError.status === 401
-      ) {
+      ) 
+      {
         setError(LOGIN_ERRORS.invalidCredentials);
-      } else {
+      } 
+      else {
         setError(LOGIN_ERRORS.unknown);
       }
 
       return null;
-    } finally {
+    } 
+    finally {
       setIsLoading(false);
     }
   }

@@ -4,10 +4,11 @@ from backend.app.core.config import settings
 from collections.abc import Iterator
 
 # Создание подключения к базе данных c логгирвоанием SQL-запросов
-engine = create_engine(settings.db_url(), 
-                       echo=True,
-                       pool_pre_ping=True,
-                       )
+engine = create_engine(
+    settings.db_url(), 
+    echo=True,
+    pool_pre_ping=True,
+)
 
 # Создание фабрики сессий для работы с базой данных
 SessionLocal = sessionmaker(
