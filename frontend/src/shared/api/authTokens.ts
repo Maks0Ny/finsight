@@ -24,9 +24,19 @@ export function getAccessToken(): string | null {
   );
 }
 
+export function getRefreshToken(): string | null {
+  const storage = sessionStorage.getItem(ACCESS_TOKEN_KEY) ? sessionStorage : localStorage;
+  return storage.getItem(REFRESH_TOKEN_KEY);
+}
+
+export function isRemembered(): boolean {
+  return !sessionStorage.getItem(ACCESS_TOKEN_KEY) && !!localStorage.getItem(ACCESS_TOKEN_KEY);
+}
+
 export function clearAuthTokens() {
   sessionStorage.removeItem(ACCESS_TOKEN_KEY);
   sessionStorage.removeItem(REFRESH_TOKEN_KEY);
   localStorage.removeItem(ACCESS_TOKEN_KEY);
   localStorage.removeItem(REFRESH_TOKEN_KEY);
+  localStorage.removeItem("selected_organization_id");
 }

@@ -7,7 +7,7 @@ from .service import login_user, refresh_tokens, logout_user
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 
-# Функция для регистрации пользователя
+# Вход в существующую учётную запись
 @router.post("/login", response_model=TokenResponse)
 def login(
     data: LoginRequest,
@@ -16,7 +16,7 @@ def login(
     return login_user(db, data)
 
 
-@router.post("/refresh")
+@router.post("/refresh", response_model=TokenResponse)
 def refresh(
     data: RefreshRequest,
     db: Session = Depends(get_session),

@@ -1,0 +1,480 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transactions>
+  <transaction>
+    <id>FS-1001</id>
+    <date>2026-11-02 09:00</date>
+    <description>Аренда мастерской</description>
+    <category>Аренда</category>
+    <amount>-45000</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1002</id>
+    <date>2026-11-02 10:45</date>
+    <description>Заказ № 581</description>
+    <category>Продажи</category>
+    <amount>58200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1003</id>
+    <date>2026-11-02 16:00</date>
+    <description>Доставка в пункт выдачи</description>
+    <category>Логистика</category>
+    <amount>-2650</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1004</id>
+    <date>2026-11-03 12:10</date>
+    <description>Заказ № 582</description>
+    <category>Продажи</category>
+    <amount>24100</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1005</id>
+    <date>2026-11-03 15:40</date>
+    <description>Упаковка для заказов</description>
+    <category>Закупки</category>
+    <amount>-6500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1006</id>
+    <date>2026-11-04 10:15</date>
+    <description>Оплата за сборку</description>
+    <category>Услуги</category>
+    <amount>16400</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1007</id>
+    <date>2026-11-04 13:15</date>
+    <description>Курьер</description>
+    <category>Логистика</category>
+    <amount>-1700</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1008</id>
+    <date>2026-11-05 09:30</date>
+    <description>Закупка материала</description>
+    <category>Закупки</category>
+    <amount>-18200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1009</id>
+    <date>2026-11-05 14:45</date>
+    <description>Заказ № 584</description>
+    <category>Продажи</category>
+    <amount>29450</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1010</id>
+    <date>2026-11-06 11:10</date>
+    <description>Заказ № 585</description>
+    <category>Продажи</category>
+    <amount>36820</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1011</id>
+    <date>2026-11-06 13:30</date>
+    <description>Печать буклетов</description>
+    <category>Реклама</category>
+    <amount>-9600</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1012</id>
+    <date>2026-11-07 10:15</date>
+    <description>Заказ № 586</description>
+    <category>Продажи</category>
+    <amount>18500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1013</id>
+    <date>2026-11-07 19:45</date>
+    <description>Ремонт инструмента</description>
+    <category>Оборудование</category>
+    <amount>-8500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1014</id>
+    <date>2026-11-08 12:10</date>
+    <description>Выезд мастера</description>
+    <category>Услуги</category>
+    <amount>12200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1015</id>
+    <date>2026-11-08 14:00</date>
+    <description>Комиссия за переводы</description>
+    <category>Банк</category>
+    <amount>-960,25</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1016</id>
+    <date>2026-11-09 10:00</date>
+    <description>Заказ № 587</description>
+    <category>Продажи</category>
+    <amount>42800</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1017</id>
+    <date>2026-11-09 18:20</date>
+    <description>Доставка заказа</description>
+    <category>Логистика</category>
+    <amount>-3700</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1018</id>
+    <date>2026-11-10 11:55</date>
+    <description>Покупка станка</description>
+    <category>Оборудование</category>
+    <amount>-82500</amount>
+    <currency>RUB</currency>
+    <is_fraud>1</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1019</id>
+    <date>2026-11-10 13:30</date>
+    <description>Заказ № 588</description>
+    <category>Продажи</category>
+    <amount>22300</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1020</id>
+    <date>2026-11-11 09:00</date>
+    <description>Подписка на сервис доставки</description>
+    <category>Логистика</category>
+    <amount>-4200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1021</id>
+    <date>2026-11-11 15:20</date>
+    <description>Сборка стеллажей</description>
+    <category>Услуги</category>
+    <amount>18700</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1022</id>
+    <date>2026-11-12 10:35</date>
+    <description>Детали и крепления</description>
+    <category>Закупки</category>
+    <amount>-20500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1023</id>
+    <date>2026-11-12 17:20</date>
+    <description>Заказ № 590</description>
+    <category>Продажи</category>
+    <amount>48600</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1024</id>
+    <date>2026-11-13 12:05</date>
+    <description>Реклама в каталоге</description>
+    <category>Реклама</category>
+    <amount>-12450</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1025</id>
+    <date>2026-11-13 14:00</date>
+    <description>Заказ № 591</description>
+    <category>Продажи</category>
+    <amount>59650</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1026</id>
+    <date>2026-11-14 08:40</date>
+    <description>Транспортная компания</description>
+    <category>Логистика</category>
+    <amount>-5100</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1027</id>
+    <date>2026-11-14 16:30</date>
+    <description>Монтаж полок</description>
+    <category>Услуги</category>
+    <amount>21950</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1028</id>
+    <date>2026-11-15 09:35</date>
+    <description>Заказ № 592</description>
+    <category>Продажи</category>
+    <amount>16530</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1029</id>
+    <date>2026-11-15 15:30</date>
+    <description>Комиссия эквайринга</description>
+    <category>Банк</category>
+    <amount>-1820,40</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1030</id>
+    <date>2026-11-16 11:15</date>
+    <description>Сырьё и расходные материалы</description>
+    <category>Закупки</category>
+    <amount>-24600</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1031</id>
+    <date>2026-11-16 13:10</date>
+    <description>Заказ № 593</description>
+    <category>Продажи</category>
+    <amount>32400</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1032</id>
+    <date>2026-11-17 10:00</date>
+    <description>Заказ № 594</description>
+    <category>Продажи</category>
+    <amount>39100</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1033</id>
+    <date>2026-11-17 20:30</date>
+    <description>Доставка образцов</description>
+    <category>Логистика</category>
+    <amount>-1850</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1034</id>
+    <date>2026-11-18 17:00</date>
+    <description>Закупка обивки</description>
+    <category>Закупки</category>
+    <amount>-14200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1035</id>
+    <date>2026-11-18 17:45</date>
+    <description>Сборка заказа</description>
+    <category>Услуги</category>
+    <amount>19450</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1036</id>
+    <date>2026-11-19 10:05</date>
+    <description>Крепёж</description>
+    <category>Закупки</category>
+    <amount>-12800</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1037</id>
+    <date>2026-11-19 11:40</date>
+    <description>Заказ № 595</description>
+    <category>Продажи</category>
+    <amount>46200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1038</id>
+    <date>2026-11-20 12:15</date>
+    <description>Сервис станка</description>
+    <category>Оборудование</category>
+    <amount>-28000</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1039</id>
+    <date>2026-11-20 18:05</date>
+    <description>Заказ № 596</description>
+    <category>Продажи</category>
+    <amount>54500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1040</id>
+    <date>2026-11-21 10:35</date>
+    <description>Доставка в область</description>
+    <category>Логистика</category>
+    <amount>-4700</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1041</id>
+    <date>2026-11-21 13:55</date>
+    <description>Сборка и установка</description>
+    <category>Услуги</category>
+    <amount>20200</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1042</id>
+    <date>2026-11-22 12:50</date>
+    <description>Заказ № 597</description>
+    <category>Продажи</category>
+    <amount>21700</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1043</id>
+    <date>2026-11-22 17:00</date>
+    <description>Комиссия за расчётный счёт</description>
+    <category>Банк</category>
+    <amount>-780</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1044</id>
+    <date>2026-11-23 09:00</date>
+    <description>Размещение объявления</description>
+    <category>Реклама</category>
+    <amount>-8650</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1045</id>
+    <date>2026-11-23 13:35</date>
+    <description>Заказ № 598</description>
+    <category>Продажи</category>
+    <amount>34500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1046</id>
+    <date>2026-11-24 10:00</date>
+    <description>Материалы для новой серии</description>
+    <category>Закупки</category>
+    <amount>-26570</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1047</id>
+    <date>2026-11-24 19:00</date>
+    <description>Заказ № 599</description>
+    <category>Продажи</category>
+    <amount>43950</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1048</id>
+    <date>2026-11-25 18:40</date>
+    <description>Набор инструментов</description>
+    <category>Оборудование</category>
+    <amount>-32000</amount>
+    <currency>RUB</currency>
+    <is_fraud>1</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1049</id>
+    <date>2026-11-25 19:05</date>
+    <description>Заказ № 600</description>
+    <category>Продажи</category>
+    <amount>58900</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1050</id>
+    <date>2026-11-26 13:15</date>
+    <description>Упаковка</description>
+    <category>Закупки</category>
+    <amount>-17140</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1051</id>
+    <date>2026-11-26 17:50</date>
+    <description>Монтаж витрины</description>
+    <category>Услуги</category>
+    <amount>32500</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1052</id>
+    <date>2026-11-27 09:00</date>
+    <description>Партия фурнитуры</description>
+    <category>Закупки</category>
+    <amount>-13100</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+  <transaction>
+    <id>FS-1053</id>
+    <date>2026-11-27 16:20</date>
+    <description>Заказ № 601</description>
+    <category>Продажи</category>
+    <amount>63000</amount>
+    <currency>RUB</currency>
+    <is_fraud>0</is_fraud>
+  </transaction>
+</transactions>

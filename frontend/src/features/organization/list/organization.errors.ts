@@ -1,7 +1,7 @@
 import { ApiError } from "../../../shared/api/ApiError";
 
 export const ORGANIZATION_LIST_ERRORS = {
-    unauthorized:
+  unauthorized:
     "Сессия завершена. Войдите в аккаунт снова",
 
   forbidden:
@@ -18,6 +18,7 @@ export const ORGANIZATION_LIST_ERRORS = {
 export function getOrganizationListError(
   error: unknown,
 ): string {
+  if (error instanceof TypeError) return ORGANIZATION_LIST_ERRORS.serverUnavailable;
   if (!(error instanceof ApiError)) {
     return ORGANIZATION_LIST_ERRORS.unknown;
   }

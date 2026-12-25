@@ -22,6 +22,7 @@ export const DATASET_LIST_ERRORS = {
 export function getDatasetListError(
   error: unknown,
 ): string {
+  if (error instanceof TypeError) return DATASET_LIST_ERRORS.serverUnavailable;
   if (!(error instanceof ApiError)) {
     return DATASET_LIST_ERRORS.unknown;
   }

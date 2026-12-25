@@ -1,40 +1,23 @@
-import {
-  type FormEvent,
-  useState,
-} from "react";
-
-import { Link, useNavigate } from "react-router";
-
-import googleIcon from "../../../../assets/auth/google.svg";
-import yandexIcon from "../../../../assets/auth/yandex.svg";
-
+import { type FormEvent, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+import { FormError } from "../../../shared/ui/FormError/FormError";
 import { useLogin } from "./useLogin";
 import { validateLoginForm } from "./login.validation";
-import type {
-  LoginFormValues,
-  LoginRequest,
-} from "./login.types";
-
+import type { LoginFormValues } from "./login.types";
 import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
   const navigate = useNavigate();
-
-  const {
-    login,
-    isLoading,
-    error: requestError,
-  } = useLogin();
-
+  const location = useLocation();
+  const { login, isLoading, error: requestError } = useLogin();
   const [validationError, setValidationError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const registeredEmail = location.state?.registeredEmail;
+  const expired = new URLSearchParams(location.search).has("expired");
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     const formData = new FormData(event.currentTarget);
-
     const values: LoginFormValues = {
       email: String(formData.get("email")).trim(),
       password: String(formData.get("password")),
@@ -42,146 +25,73 @@ export function LoginForm() {
     };
 
     const validationResult = validateLoginForm(values);
+    setValidationError(validationResult || "");
+    if (validationResult || isLoading) return;
 
-    if (validationResult) {
-      setValidationError(validationResult);
-      return;
-    }
-
-    setValidationError("");
-
-    const requestData: LoginRequest = {
-      email: values.email,
-      password: values.password,
-    };
-
-    const tokens = await login(requestData, values.remember);
-
-    if (tokens) {
-      navigate(
-        "/dashboard",
-        {
-          replace: true,
-        },
-      );
-    }
+    const { email, password, remember } = values;
+    const tokens = await login({ email, password }, remember);
+    if (tokens) navigate(location.state?.from || "/dashboard", { replace: true });
   }
 
-  const displayedError = validationError || requestError;
-
   return (
-    <section className={styles.panel}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>
-          Добро пожаловать в FinSight
-        </h1>
-
-        <p className={styles.description}>
-          Войдите, чтобы продолжить работу с вашими данными
-        </p>
+    <section className={`auth-panel ${styles.panel}`}>
+      <header>
+        <h1>Вход в FinSight</h1>
+        <p>Войдите в рабочее пространство</p>
       </header>
-
-      <form className={styles.form} onSubmit={handleSubmit}>
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="login_email_input">
-            Рабочая почта
-          </label>
-
+      <form onSubmit={handleSubmit}>
+        {registeredEmail && <p className="success-message" role="status">Аккаунт создан. Введите пароль для входа.</p>}
+        {location.state?.passwordChanged &&
+          <p className="success-message" role="status">Пароль изменён. Войдите с новым паролем.</p>}
+        {expired && <p className="notice" role="status">Сессия истекла. Войдите снова.</p>}
+        {location.state?.logoutFailed && (
+          <p className="notice" role="status">Вы вышли на этом устройстве. Сервер не подтвердил завершение сессии.</p>
+        )}
+        <label className="field" htmlFor="login_email_input">
+          Рабочая почта
           <input
-            className={styles.input}
             id="login_email_input"
             type="email"
             name="email"
             placeholder="name@company.ru"
             autoComplete="email"
+            defaultValue={registeredEmail ?? location.state?.email}
             maxLength={100}
             required
           />
-        </div>
-
-        <div className={styles.field}>
-          <label className={styles.label} htmlFor="login_password_input">
-            Пароль
-          </label>
-
-          <input
-            className={styles.input}
-            id="login_password_input"
-            type="password"
-            name="password"
-            placeholder="Введите пароль"
-            autoComplete="current-password"
-            required
-          />
-        </div>
-
-        <div className={styles.options}>
-          <label className={styles.remember}>
+        </label>
+        <div className="field">
+          <label htmlFor="login_password_input">Пароль</label>
+          <div className={styles.password}>
             <input
-              className={styles.checkbox}
-              type="checkbox"
-              name="remember"
+              id="login_password_input"
+              type={showPassword ? "text" : "password"}
+              name="password"
+              placeholder="Введите пароль"
+              autoComplete="current-password"
+              required
             />
-
-            <span>Запомнить меня</span>
-          </label>
-
-          <Link className={styles.link} to="/forgot-password">
-            Забыли пароль?
-          </Link>
+            <button type="button" className="icon-button" aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+              onClick={() => setShowPassword(value => !value)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {showPassword && <path d="M3 3L21 21" />}
+              </svg>
+            </button>
+          </div>
         </div>
-
-        {displayedError && (
-          <p className={styles.error} role="alert">
-            {displayedError}
-          </p>
-        )}
-
-        <button
-          className={styles.submitButton}
-          type="submit"
-          disabled={isLoading}
-        >
-          {isLoading ? "Входим..." : "Войти"}
+        <label className={styles.remember}>
+          <input type="checkbox" name="remember" /> Запомнить меня
+        </label>
+        <FormError message={validationError || requestError} />
+        <button className="primary" type="submit" disabled={isLoading}>
+          {isLoading ? "Входим…" : "Войти"}
         </button>
       </form>
-
-      <div className={styles.divider}>
-        <span>или войдите через</span>
-      </div>
-
-      <div className={styles.providers}>
-        <button className={styles.providerButton} type="button">
-          <span className={styles.providerIconBox}>
-            <img className={styles.providerIcon} src={yandexIcon} alt="" />
-          </span>
-          <span>Войти через Яндекс ID</span>
-        </button>
-
-        <button className={styles.providerButton} type="button">
-          <span className={styles.providerIconBox}>
-            <img className={styles.providerIcon} src={googleIcon} alt="" />
-          </span>
-          <span>Войти через Google Workspace</span>
-        </button>
-      </div>
-
-      <footer className={styles.footer}>
-        <p className={styles.registrationText}>
-          Нет аккаунта?{" "}
-          <Link className={styles.link} to="/register">
-            Создать аккаунт компании
-          </Link>
-        </p>
-
-        <aside className={styles.security}>
-          <strong>Ваши данные защищены</strong>
-          <p>
-            Используем современные методы шифрования и корпоративные
-            стандарты безопасности.
-          </p>
-        </aside>
-      </footer>
+      <p className={styles.footer}>
+        Нет аккаунта? <Link to="/register">Зарегистрироваться</Link>
+      </p>
     </section>
   );
 }

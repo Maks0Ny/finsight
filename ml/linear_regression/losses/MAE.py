@@ -9,4 +9,4 @@ class MAELoss:
     def gradient(self, y_true: np.ndarray, y_pred: np.ndarray) -> np.ndarray:
         n = len(y_true)
         
-        return np.sign(y_pred, y_true) / n
+        return np.sign(y_pred - y_true) / n

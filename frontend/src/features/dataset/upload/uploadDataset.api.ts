@@ -27,7 +27,7 @@ export function uploadDataset(
   );
 
   return httpClient<Dataset>(
-    '/organizations/${input.organizationId}/datasets/upload',
+    `/organizations/${input.organizationId}/datasets/upload`,
     {
       method: "POST",
       body: formData,

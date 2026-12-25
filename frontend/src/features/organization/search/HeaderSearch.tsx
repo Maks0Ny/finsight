@@ -1,119 +1,39 @@
 import type { FormEvent } from "react";
-
+import { useNavigate } from "react-router";
+import { Icon } from "../../../shared/ui/Icon/Icon";
 import { useHeaderSearch } from "./useHeaderSearch";
-
 import styles from "./HeaderSearch.module.css";
 
-type HeaderSearchProps = {
-  onSearch?: (query: string) => void;
-};
+export function HeaderSearch() {
+  const navigate = useNavigate();
+  const { isOpen, query, toggleSearch, closeSearch, changeQuery } = useHeaderSearch();
 
-export function HeaderSearch({
-  onSearch,
-}: HeaderSearchProps) {
-  const {
-    isOpen,
-    query,
-    toggleSearch,
-    closeSearch,
-    changeQuery,
-  } = useHeaderSearch();
-
-  function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    const preparedQuery = query.trim();
-
-    if (!preparedQuery) {
-      return;
-    }
-
-    onSearch?.(preparedQuery);
+    if (!query.trim()) return;
+    navigate("/datasets?" + new URLSearchParams({ q: query.trim() }));
+    closeSearch();
   }
 
   if (!isOpen) {
     return (
-      <button
-        className={styles.openButton}
-        type="button"
-        aria-label="Открыть поиск"
-        title="Поиск"
-        onClick={toggleSearch}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <circle
-            cx="11"
-            cy="11"
-            r="7"
-          />
-
-          <path d="m16 16 5 5" />
-        </svg>
+      <button className={styles.openButton} type="button" aria-label="Поиск по датасетам"
+        title="Поиск по датасетам" onClick={toggleSearch}>
+        <Icon name="search" /><span>Найти датасет</span>
       </button>
     );
   }
 
   return (
-    <form
-      className={styles.search}
-      role="search"
-      onSubmit={handleSubmit}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          closeSearch();
-        }
-      }}
-    >
-      <svg
-        className={styles.searchIcon}
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <circle
-          cx="11"
-          cy="11"
-          r="7"
-        />
-
-        <path d="m16 16 5 5" />
-      </svg>
-
-      <input
-        className={styles.input}
-        type="search"
-        value={query}
-        placeholder="Поиск..."
-        aria-label="Поиск по приложению"
-        autoFocus
-        onChange={(event) => {
-          changeQuery(event.currentTarget.value);
-        }}
-      />
-
-      {query && (
-        <button
-          className={styles.clearButton}
-          type="button"
-          aria-label="Очистить поиск"
-          title="Очистить"
-          onClick={() => changeQuery("")}
-        >
-          ×
-        </button>
-      )}
-
-      <button
-        className={styles.closeButton}
-        type="button"
-        aria-label="Закрыть поиск"
-        onClick={closeSearch}
-      >
-        Закрыть
+    <form className={styles.search} role="search" onSubmit={handleSubmit}
+      onKeyDown={event => { if (event.key === "Escape") closeSearch(); }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeSearch(); }}>
+      <input type="search" value={query} placeholder="Название или файл"
+        aria-label="Название датасета или файла" maxLength={255} autoFocus
+        onChange={event => changeQuery(event.currentTarget.value)} />
+      <button className="icon-button" aria-label="Найти" type="submit"><Icon name="search" /></button>
+      <button className="icon-button" type="button" aria-label="Закрыть поиск" onClick={closeSearch}>
+        <Icon name="close" />
       </button>
     </form>
   );

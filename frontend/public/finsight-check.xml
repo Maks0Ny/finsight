@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<transactions>
+  <transaction>
+    <transaction_date>2025-03-03</transaction_date>
+    <amount>1400.00</amount>
+    <currency>RUB</currency>
+    <category>Пополнение</category>
+    <description>Платёж клиента</description>
+    <transaction_id>demo-01</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_date>2025-03-04</transaction_date>
+    <amount>-25.70</amount>
+    <currency>USD</currency>
+    <category>Подписки</category>
+    <description>Хостинг</description>
+    <transaction_id>demo-02</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_date>2025-03-05</transaction_date>
+    <amount>-14.50</amount>
+    <currency>EUR</currency>
+    <category>Подписки</category>
+    <description>Дизайн</description>
+    <transaction_id>demo-03</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_date>2025-03-06</transaction_date>
+    <amount>-5000</amount>
+    <currency>JPY</currency>
+    <category>Доставка</category>
+    <description>Курьер</description>
+    <transaction_id>demo-04</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_date>2025-03-08</transaction_date>
+    <amount>90</amount>
+    <currency>USD</currency>
+    <category>Пополнение</category>
+    <description>Возврат</description>
+    <transaction_id>demo-05</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_date>2025-03-09</transaction_date>
+    <amount>-500</amount>
+    <currency>RUB</currency>
+    <category>Транспорт</category>
+    <description>Такси</description>
+    <transaction_id>demo-06</transaction_id>
+  </transaction>
+  <transaction>
+    <transaction_id>demo-07</transaction_id>
+    <amount>не указана</amount>
+    <currency>RUB</currency>
+  </transaction>
+  <transaction>
+    <transaction_id>demo-08</transaction_id>
+    <transaction_date>2025-02-29</transaction_date>
+    <amount>200</amount>
+    <currency>RUB</currency>
+  </transaction>
+</transactions>

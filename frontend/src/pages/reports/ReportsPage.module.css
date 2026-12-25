@@ -1,0 +1,7 @@
+.options { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); margin-bottom: 20px; }
+.options label { display: flex; gap: 13px; align-items: flex-start; cursor: pointer; border: 1px solid var(--control); border-radius: 12px; padding: 18px; }
+.options label:has(input:checked) { border-color: var(--blue); background: color-mix(in srgb, var(--tint) 48%, var(--surface)); }
+.options label input { margin-top: 4px; }
+.options span { font-size: 14px; color: var(--muted); }
+.options strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 6px; }
+.actions { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }

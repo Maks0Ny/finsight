@@ -12,7 +12,7 @@ class HuberLoss:
         quadratic_loss = 0.5 * (error ** 2)
         linear_loss = delta * (abs_error - 0.5 * delta)
         
-        return np.where(quadratic_mask, quadratic_loss, linear_loss)
+        return float(np.mean(np.where(quadratic_mask, quadratic_loss, linear_loss)))
     
     
     def gradient(self, y_true, y_pred, delta=1.0) -> np.ndarray:

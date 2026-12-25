@@ -83,6 +83,7 @@ export function RegisterForm() {
     if (registeredUser) {
       navigate("/login", {
         replace: true,
+        state: { registeredEmail: registeredUser.email },
       });
     }
   }
@@ -91,24 +92,20 @@ export function RegisterForm() {
     validationError || requestError;
 
   return (
-    <section className={styles.panel}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>
+    <section className="auth-panel">
+      <header>
+        <h1>
           Создайте аккаунт FinSight
         </h1>
 
-        <p className={styles.description}>
-          Зарегистрируйтесь, чтобы начать работу
-          с вашими данными
-        </p>
+        <p>После входа вы сможете создать организацию.</p>
       </header>
 
       <form
-        className={styles.form}
         onSubmit={handleSubmit}
       >
         <div className={styles.nameGrid}>
-          <div className={styles.field}>
+          <div className="field">
             <label
               className={styles.label}
               htmlFor="second_name_input"
@@ -117,7 +114,6 @@ export function RegisterForm() {
             </label>
 
             <input
-              className={styles.input}
               id="second_name_input"
               type="text"
               name="second_name"
@@ -128,7 +124,7 @@ export function RegisterForm() {
             />
           </div>
 
-          <div className={styles.field}>
+          <div className="field">
             <label
               className={styles.label}
               htmlFor="name_input"
@@ -137,7 +133,6 @@ export function RegisterForm() {
             </label>
 
             <input
-              className={styles.input}
               id="name_input"
               type="text"
               name="name"
@@ -149,7 +144,7 @@ export function RegisterForm() {
           </div>
         </div>
 
-        <div className={styles.field}>
+        <div className="field">
           <label
             className={styles.label}
             htmlFor="middle_name_input"
@@ -162,7 +157,6 @@ export function RegisterForm() {
           </label>
 
           <input
-            className={styles.input}
             id="middle_name_input"
             type="text"
             name="middle_name"
@@ -172,7 +166,7 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className={styles.field}>
+        <div className="field">
           <label
             className={styles.label}
             htmlFor="register_email_input"
@@ -181,7 +175,6 @@ export function RegisterForm() {
           </label>
 
           <input
-            className={styles.input}
             id="register_email_input"
             type="email"
             name="email"
@@ -192,8 +185,8 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className={styles.passwordGrid}>
-          <div className={styles.field}>
+        <div className={styles.nameGrid}>
+          <div className="field">
             <label
               className={styles.label}
               htmlFor="register_password_input"
@@ -202,7 +195,6 @@ export function RegisterForm() {
             </label>
 
             <input
-              className={styles.input}
               id="register_password_input"
               type="password"
               name="password"
@@ -214,7 +206,7 @@ export function RegisterForm() {
             />
           </div>
 
-          <div className={styles.field}>
+          <div className="field">
             <label
               className={styles.label}
               htmlFor="confirm_password_input"
@@ -223,7 +215,6 @@ export function RegisterForm() {
             </label>
 
             <input
-              className={styles.input}
               id="confirm_password_input"
               type="password"
               name="confirm_password"
@@ -238,21 +229,22 @@ export function RegisterForm() {
 
         <label className={styles.agreement}>
           <input
-            className={styles.checkbox}
             type="checkbox"
             name="terms"
             required
           />
 
           <span>
-            Я принимаю условия использования
-            и политику конфиденциальности
+            Я принимаю{" "}
+            <Link to="/privacy" target="_blank" rel="noopener">
+              политику конфиденциальности
+            </Link>
           </span>
         </label>
 
         {displayedError && (
           <p
-            className={styles.error}
+            className="form-error"
             role="alert"
           >
             {displayedError}
@@ -260,7 +252,7 @@ export function RegisterForm() {
         )}
 
         <button
-          className={styles.submitButton}
+          className="primary"
           type="submit"
           disabled={isLoading}
         >
@@ -271,25 +263,16 @@ export function RegisterForm() {
       </form>
 
       <footer className={styles.footer}>
-        <p className={styles.loginText}>
+        <p>
           Уже есть аккаунт?{" "}
 
           <Link
-            className={styles.loginLink}
             to="/login"
           >
             Войти
           </Link>
         </p>
 
-        <aside className={styles.security}>
-          <strong>Ваши данные защищены</strong>
-
-          <p>
-            Используем современные методы шифрования
-            и корпоративные стандарты безопасности.
-          </p>
-        </aside>
       </footer>
     </section>
   );

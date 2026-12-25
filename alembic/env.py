@@ -7,6 +7,9 @@ from backend.app.core.config import settings
 from backend.app.database.base import Base
 from backend.app.users import models as user_models  # импорт регистрирует таблицу users
 from backend.app.auth import models as auth_models
+from backend.app.organizations import models as organization_models
+from backend.app.datasets import models as dataset_models
+from backend.app.processing import models as processing_models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

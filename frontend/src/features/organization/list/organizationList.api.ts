@@ -6,8 +6,9 @@ import {
   httpClient,
 } from "../../../shared/api/httpClient";
 
-export function getOrganizationList(): Promise<Organization[]> {
+export function getOrganizationList(signal?: AbortSignal): Promise<Organization[]> {
   return httpClient<Organization[]>(
     "/organizations",
+    { signal },
   );
 }

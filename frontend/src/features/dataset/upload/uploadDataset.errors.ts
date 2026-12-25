@@ -13,7 +13,7 @@ export const UPLOAD_DATASET_ERRORS = {
     "Организация не найдена",
 
   fileTooLarge:
-    "Размер файла превышает 50 МБ",
+    "Размер файла превышает ограничение сервера",
 
   invalidFile:
     "Файл не прошёл проверку",
@@ -28,6 +28,7 @@ export const UPLOAD_DATASET_ERRORS = {
 export function getUploadDatasetError(
   error: unknown,
 ): string {
+  if (error instanceof TypeError) return UPLOAD_DATASET_ERRORS.serverUnavailable;
   if (!(error instanceof ApiError)) {
     return UPLOAD_DATASET_ERRORS.unknown;
   }

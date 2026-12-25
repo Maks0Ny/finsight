@@ -1,5 +1,4 @@
 from datetime import datetime
-from uuid import UUID
 
 from sqlalchemy import (
     BigInteger,
@@ -12,9 +11,8 @@ from sqlalchemy import (
     String,
     Text,
     func,
-    text,
+    UniqueConstraint,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PG_UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
 from ..database.base import Base
@@ -24,6 +22,8 @@ class Dataset(Base):
     __tablename__ = "datasets"
 
     __table_args__ = (
+        UniqueConstraint("id", "organization_id", name="uq_dataset_organization"),
+        Index("ix_datasets_status", "status"),
         CheckConstraint(
             "status IN ('uploaded', 'validating', 'importing', "
             "'ready', 'invalid', 'failed')",

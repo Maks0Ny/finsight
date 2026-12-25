@@ -1,0 +1,8 @@
+.form { display: grid; gap: 12px; }
+.fields { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.fields label { flex: 1 1 140px; max-width: 230px; }
+@media (max-width: 650px) {
+  .fields label:first-child { flex-basis: 100%; }
+  .fields label { max-width: none; flex: 1 1 145px; }
+  .fields button { flex: auto; }
+}

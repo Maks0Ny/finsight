@@ -10,3 +10,13 @@ export type Organization = {
   created_at: string;
   updated_at: string;
 };
+
+export type MemberRole = "owner" | "analyst" | "viewer";
+
+export type OrganizationMember = {
+  user_id: number;
+  name: string;
+  second_name: string;
+  role: MemberRole;
+  joined_at: string;
+};

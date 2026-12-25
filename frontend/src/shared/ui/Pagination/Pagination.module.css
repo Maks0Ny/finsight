@@ -1,0 +1,11 @@
+.nav, .nav div { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav { justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nav div { color: var(--subtle); }
+.nav form { display: flex; align-items: center; gap: 5px; }
+.nav form input { min-height: 34px; padding: 5px; width: 82px; text-align: center; }
+.nav form button { color: var(--accent); }
+@media (max-width: 430px) { .nav { padding-inline: 8px; gap: 2px; font-size: 12px; } .nav div { gap: 0; } }
+@media (max-width: 360px) {
+  .nav form input { width: 66px; }
+  .nav form button { width: 32px; }
+}

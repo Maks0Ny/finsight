@@ -1,0 +1,13 @@
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.selector { position: relative; display: flex; min-width: 0; max-width: 100%; }
+.selector svg { color: var(--muted); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.selector select { padding-left: 37px; width: clamp(180px, 22vw, 330px); text-overflow: ellipsis; }
+.recent { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-block: 12px; word-break: break-word; }
+.recent span:last-child { flex: none; }
+@media (max-width: 650px) {
+  .actions { width: 100%; }
+  .selector { flex: 1; min-width: 150px; }
+  .selector select { width: 100%; }
+  .actions a { flex: auto; }
+}
+@media (max-width: 430px) { .selector { flex: auto; width: 100%; } }

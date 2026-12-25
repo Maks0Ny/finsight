@@ -4,6 +4,7 @@
   width: 100%;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
 
   display: flex;
@@ -18,8 +19,8 @@
   */
   isolation: isolate;
 
-  color: #f4f8fc;
-  background-color: #061522;
+  color: var(--text);
+  background-color: var(--bg);
 
   /*
     radial-gradient(shape at position, colors) создаёт
@@ -191,7 +192,7 @@
   align-items: center;
   gap: 10px;
 
-  color: #7891a5;
+  color: var(--muted);
   background: transparent;
 
   border: 0;
@@ -204,10 +205,10 @@
   min-width: 44px;
   padding: 6px 9px;
 
-  color: #c6d5e0;
-  background-color: #0a1e2e;
+  color: var(--text);
+  background-color: var(--surface);
 
-  border: 1px solid #31546d;
+  border: 1px solid var(--control);
   border-radius: 7px;
 
   box-shadow: 0 3px 0 #04101a;
@@ -229,7 +230,7 @@
 }
 
 .backButton:hover {
-  color: #ffffff;
+  color: var(--text);
 }
 
 .backButton:hover span {
@@ -274,7 +275,7 @@
   width: 350px;
   height: 205px;
 
-  background-color: rgba(7, 29, 46, 0.68);
+  background-color: var(--bg);
 
   border-radius: 50%;
 
@@ -301,7 +302,7 @@
 .author h1 {
   margin: 14px 0 10px;
 
-  color: #ffffff;
+  color: var(--text);
 
   /*
     clamp(minimum, preferred, maximum) ограничивает значение.
@@ -323,7 +324,7 @@
   max-width: 390px;
   margin: 0 auto;
 
-  color: #91a7ba;
+  color: var(--muted);
 
   font-size: 14px;
   line-height: 1.5;
@@ -336,8 +337,8 @@
 
   display: block;
 
-  color: #8199ad;
-  background-color: rgba(10, 34, 52, 0.72);
+  color: var(--muted);
+  background-color: var(--surface);
 
   border: 1px solid rgba(49, 84, 109, 0.75);
   border-radius: 999px;
@@ -358,7 +359,9 @@
   left: 50%;
   z-index: 4;
 
-  width: var(--radius);
+  /* В коротком окне оставляем место под углы вращающейся картинки. */
+  --picture: min(var(--size), 13vmin);
+  width: min(var(--radius), calc(50vmin - var(--picture) * 0.63 - 3px));
   height: 1px;
 
   /*
@@ -367,6 +370,7 @@
   pointer-events: none;
 
   transform-origin: left center;
+  transform: rotate(var(--angle));
 
   /*
     animation принимает:
@@ -405,20 +409,21 @@
   z-index: 50;
 }
 
+/* При уменьшенном движении сохраняем орбиту и расстояния между картинками. */
+@media (prefers-reduced-motion: reduce) {
+  .page .agent { animation-duration: 90s; animation-delay: calc(var(--delay) * 2.5); }
+  .page .agent img { animation-duration: 90s; }
+}
+
 .agent img {
   position: absolute;
 
-  /*
-    calc(expression) выполняет вычисление CSS-значений.
-
-    Здесь половина размера изображения вычитается,
-    чтобы центр картинки оказался на конце орбиты.
-  */
-  top: calc(var(--size) / -2);
-  right: calc(var(--size) / -2);
-
-  width: var(--size);
-  height: var(--size);
+  /* Центр картинки всегда находится на конце линии. */
+  top: 50%;
+  right: 0;
+  translate: 50% -50%;
+  width: var(--picture);
+  height: var(--picture);
   padding: 8px;
 
   object-fit: contain;
@@ -485,7 +490,7 @@
 .grok img:hover,
 .openai img:hover,
 .ollama img:hover {
-  background-color: #ffffff;
+  background-color: #fff;
 
   border-color: #37a2ff;
 
@@ -504,6 +509,7 @@
 */
 
 .codex {
+  --angle: 0deg;
   --radius: min(43vw, 43vh);
   --size: 110px;
   --delay: 0s;
@@ -511,6 +517,7 @@
 }
 
 .claude {
+  --angle: 40deg;
   --radius: min(45vw, 45vh);
   --size: 88px;
   --delay: -4s;
@@ -518,6 +525,7 @@
 }
 
 .openai {
+  --angle: 80deg;
   --radius: min(42vw, 42vh);
   --size: 120px;
   --delay: -8s;
@@ -525,6 +533,7 @@
 }
 
 .gemini {
+  --angle: 120deg;
   --radius: min(44vw, 44vh);
   --size: 94px;
   --delay: -12s;
@@ -532,6 +541,7 @@
 }
 
 .grok {
+  --angle: 160deg;
   --radius: min(43vw, 43vh);
   --size: 105px;
   --delay: -16s;
@@ -539,6 +549,7 @@
 }
 
 .ollama {
+  --angle: 200deg;
   --radius: min(45vw, 45vh);
   --size: 78px;
   --delay: -20s;
@@ -546,6 +557,7 @@
 }
 
 .gemma {
+  --angle: 240deg;
   --radius: min(44vw, 44vh);
   --size: 91px;
   --delay: -24s;
@@ -553,6 +565,7 @@
 }
 
 .qwen {
+  --angle: 280deg;
   --radius: min(42vw, 42vh);
   --size: 84px;
   --delay: -28s;
@@ -560,6 +573,7 @@
 }
 
 .perplexity {
+  --angle: 320deg;
   --radius: min(45vw, 45vh);
   --size: 75px;
   --delay: -32s;
@@ -596,19 +610,26 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 625px) {
+  .backButton span { display: none; }
   .backButton {
     top: 18px;
     left: 18px;
   }
 
   .author {
-    max-width: 350px;
-    padding: 20px;
+    width: min(64vmin, 350px);
+    padding: 0;
+  }
+
+  .author::before {
+    width: 90%;
+    height: 85%;
+    filter: blur(26px);
   }
 
   .author h1 {
-    font-size: 36px;
+    font-size: clamp(22px, 7vmin, 36px);
   }
 
   .author p {
@@ -621,12 +642,13 @@
   }
 
   .agent {
-    --radius: min(45vw, 37vh);
+    --radius: 42vmin;
+    --picture: min(11.5vmin, calc(var(--size) * 0.65));
   }
 
   .agent img {
-    width: calc(var(--size) * 0.65);
-    height: calc(var(--size) * 0.65);
+    padding: 5px;
+    border-radius: 12px;
   }
 }
 
@@ -648,4 +670,15 @@
     brightness(103%)
     contrast(103%)
     drop-shadow(0 0 14px rgba(33, 139, 255, 0.55));
+}
+
+@media (max-width: 450px), (max-height: 450px) {
+  .brandImage { width: 10vmin; height: 11vmin; margin-bottom: 6px; }
+  .author h1 { margin: 8px 0; }
+  .author p { font-size: 12px; line-height: 1.4; }
+  .author time { margin-top: 10px; padding: 4px 8px; }
+}
+
+@media (max-height: 450px) and (orientation: landscape) {
+  .backButton { left: 8px; top: 8px; }
 }

@@ -1,0 +1,8 @@
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 16px; margin: 0 0 24px; }
+.values dt { font-size: 13px; color: var(--muted); }
+.values dd { font-weight: 600; font-size: 18px; margin: 4px 0 0; }
+.bar { display: grid; grid-template-columns: 130px 1fr 85px; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; color: var(--subtle); }
+.bar > div { background: var(--tint); height: 10px; border-radius: 6px; overflow: hidden; }
+.bar div span { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.bar strong { justify-self: end; font-variant-numeric: tabular-nums; }
+@media (max-width: 460px) { .bar { grid-template-columns: 120px 1fr auto; gap: 6px; } }

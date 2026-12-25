@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { ApiError } from "../../../shared/api/ApiError";
 import { registerUser } from "./register.api";
 import { REGISTER_ERRORS } from "./register.errors";
 import type { RegisterRequest } from "./register.types";
@@ -14,12 +15,18 @@ export function useRegister() {
 
     try {
       return await registerUser(data);
-    } 
-    catch {
-      setError(REGISTER_ERRORS.unknown);
+    } catch (requestError) {
+      if (requestError instanceof ApiError && requestError.status === 409) {
+        setError(REGISTER_ERRORS.emailExists);
+      } else if (requestError instanceof ApiError && requestError.status === 422) {
+        setError(REGISTER_ERRORS.invalidData);
+      } else if (requestError instanceof TypeError || (requestError instanceof ApiError && requestError.status >= 500)) {
+        setError(REGISTER_ERRORS.serverUnavailable);
+      } else {
+        setError(REGISTER_ERRORS.unknown);
+      }
       return null;
-    } 
-    finally {
+    } finally {
       setIsLoading(false);
     }
   }

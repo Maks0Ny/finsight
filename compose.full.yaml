@@ -1,0 +1,116 @@
+# Дополнительный вариант для демонстрации на чистой машине.
+# Используется вместе с compose.yaml. Локальная БД pgAdmin остаётся отдельно.
+x-server: &server
+  image: ${COMPOSE_PROJECT_NAME}-api:local
+  pull_policy: never
+  environment: &server-env
+    DP_HOST: database
+    DP_PORT: 5432
+    DP_NAME: finsight_docker
+    DP_USER: finsight
+    DP_PASSWORD: ${DP_PASSWORD:?Укажите DP_PASSWORD}
+    AUTH_SECRET_KEY: ${AUTH_SECRET_KEY:?Укажите AUTH_SECRET_KEY}
+    REDIS_URL: redis://redis:6379/1
+    RAW_DIRECTORY: /data/raw
+    REPORT_DIRECTORY: /data/reports
+    WORKER_ENABLED: "true"
+  volumes:
+    - files:/data
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: finsight_docker
+      POSTGRES_USER: finsight
+      POSTGRES_PASSWORD: ${DP_PASSWORD:?Укажите DP_PASSWORD}
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finsight -d finsight_docker"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *server
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      database:
+        condition: service_healthy
+
+  api:
+    <<: *server
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  worker:
+    <<: *server
+    command: ["python", "-m", "backend.app.worker"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from backend.app.processing.queue import worker_status; assert worker_status()['worker']"]
+      interval: 8s
+      timeout: 5s
+      retries: 10
+      start_period: 4s
+    depends_on:
+      api:
+        condition: service_healthy
+
+  tests:
+    <<: *server
+    profiles: ["test"]
+    environment:
+      <<: *server-env
+      FINSIGHT_TEST_DB: finsight_docker
+      COVERAGE_FILE: /tmp/finsight.coverage
+    volumes:
+      - ./backend/tests:/app/backend/tests:ro
+      - ./ml/tests:/app/ml/tests:ro
+      - ./pyproject.toml:/app/pyproject.toml:ro
+      - ./frontend/public:/app/frontend/public:ro
+      - ./e2e:/app/e2e:ro
+      - ./docs/openapi.json:/app/docs/openapi.json:ro
+    # Отдельный порог для backend/app исключает влияние покрытия ML на результат.
+    command:
+      - sh
+      - -ec
+      - |
+        python -m pytest -q -p no:cacheprovider --cov --cov-report=term-missing:skip-covered --cov-fail-under=80
+        python -m coverage report --include='backend/app/*' --precision=2 --skip-covered --fail-under=80
+        python -m coverage report --include='ml/*' --precision=2 --skip-covered
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend-tests:
+    profiles: ["test"]
+    build:
+      context: ./frontend
+      target: build
+    command: ["npm", "test"]
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5174}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  database-data:
+  files:

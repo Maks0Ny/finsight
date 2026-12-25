@@ -1,6 +1,10 @@
 import { AppRouter } from "./AppRouter";
-
+import { ThemeProvider } from "../features/profile/theme/ThemeSwitcher";
 
 export function App() {
-  return <AppRouter />;
+  return (
+    <ThemeProvider>
+      <AppRouter />
+    </ThemeProvider>
+  );
 }

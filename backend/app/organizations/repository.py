@@ -1,6 +1,6 @@
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import select
-from .models import Organization, OrganizationMembership
+from .models import AuditEvent, Organization, OrganizationMembership
 
 
 def get_organization_by_slug(
@@ -86,6 +86,7 @@ def list_members_by_organization_id(
 ) -> list[OrganizationMembership]:
     statement = (
         select(OrganizationMembership)
+        .options(joinedload(OrganizationMembership.user))
         .where(
             OrganizationMembership.organization_id == organization_id,
             OrganizationMembership.status == "active",
@@ -93,6 +94,14 @@ def list_members_by_organization_id(
         .order_by(OrganizationMembership.id)
     )
     return list(session.scalars(statement))
+
+
+def membership_exists(session: Session, user_id: int, organization_id: int) -> bool:
+    statement = select(OrganizationMembership.id).where(
+        OrganizationMembership.user_id == user_id,
+        OrganizationMembership.organization_id == organization_id,
+    )
+    return session.scalar(statement) is not None
 
 
 def add_user_by_id(
@@ -110,3 +119,24 @@ def add_user_by_id(
     )
     session.add(membership)
     return membership
+
+
+def record_event(session: Session, organization_id: int, actor: int, action: str, resource_id: int):
+    # Событие фиксируется в той же транзакции, что и изменение данных.
+    session.add(AuditEvent(
+        organization_id=organization_id, actor_user_id=actor, action=action, resource_id=resource_id,
+    ))
+
+
+def list_events(session: Session, organization_id: int, limit: int):
+    statement = select(AuditEvent).where(AuditEvent.organization_id == organization_id).order_by(
+        AuditEvent.created_at.desc(), AuditEvent.id.desc(),
+    ).limit(limit)
+    return list(session.scalars(statement))
+
+
+def find_membership(session: Session, organization_id: int, user_id: int):
+    return session.scalar(select(OrganizationMembership).where(
+        OrganizationMembership.user_id == user_id,
+        OrganizationMembership.organization_id == organization_id,
+    ).with_for_update())

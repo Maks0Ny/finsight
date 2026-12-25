@@ -1,0 +1,26 @@
+.wrapper { display: grid; gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.card { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; padding: 18px 20px; }
+.card span { color: var(--muted); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.card svg { color: var(--accent); }
+.card:first-child svg { color: var(--success); }
+.card:nth-child(2) svg { color: var(--warning); }
+.card:nth-child(4) svg { color: var(--purple); }
+.card strong {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(21px, 1.8vw, 29px);
+  letter-spacing: -.035em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1130px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 570px) {
+  .cards { gap: 9px; }
+  .card { padding: 14px 12px; gap: 8px; }
+  .card span { font-size: 12px; gap: 6px; }
+  .card strong { font-size: clamp(16px, 4.5vw, 21px); }
+  .card svg { width: 16px; }
+}

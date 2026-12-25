@@ -8,8 +8,11 @@ import {
 
 export function getDatasetList(
   organizationId: number,
+  signal?: AbortSignal,
+  archived = false,
 ): Promise<Dataset[]> {
   return httpClient<Dataset[]>(
-    `/organizations/${organizationId}/datasets/list/`,
+    `/organizations/${organizationId}/datasets/list/${archived ? "?archived=true" : ""}`,
+    { signal },
   );
 }

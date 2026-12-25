@@ -1,0 +1,17 @@
+**
+!backend/
+!backend/__init__.py
+!backend/backend_requirements.txt
+!backend/app/
+!backend/app/**/*.py
+!alembic.ini
+!alembic/
+!alembic/env.py
+!alembic/versions/
+!alembic/versions/*.py
+!ml/
+!ml/**/*.py
+ml/tests/
+ml/data/raw/
+**/__pycache__/
+**/.env*

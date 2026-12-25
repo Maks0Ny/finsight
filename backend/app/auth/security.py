@@ -22,12 +22,13 @@ def verify_password(password: str, storage_hash: str) -> bool:
 
 
 # Создание короткого JWT для запроса к API
-def create_access_token(user_id: int) -> str:
+def create_access_token(user_id: int, session_id: int) -> str:
     now = datetime.now(timezone.utc)
     
     return jwt.encode(
         {
             "sub": str(user_id), # Кому выдан
+            "sid": session_id,
             "type": "access", # Вид токена
             "iat": now, # issued at (когда создан)
             "exp": now + timedelta(minutes=settings.access_token_minutes) # Время действия
@@ -38,13 +39,13 @@ def create_access_token(user_id: int) -> str:
     
     
 # Проверить JWT и вернуть ID пользователя
-def get_user_id_from_access_token(token: str) -> int:
+def get_session_from_access_token(token: str) -> tuple[int, int]:
     try:
         payload = jwt.decode(
             token,
             settings.auth_secret_key,
             algorithms=[ALGORITHM],
-            options={"require": ["sub", "exp", "type"]},
+            options={"require": ["sub", "sid", "exp", "type"]},
         )
         
         if payload["type"] != "access":
@@ -52,10 +53,11 @@ def get_user_id_from_access_token(token: str) -> int:
         
         user_id = int(payload["sub"])
         
-        if user_id <= 0:
+        session_id = int(payload["sid"])
+        if user_id <= 0 or session_id <= 0:
             raise ValueError("Invalid user ID")
         
-        return user_id
+        return user_id, session_id
     
     except (InvalidTokenError, ValueError, TypeError) as exc:
         raise InvalidAccessTokenError() from exc

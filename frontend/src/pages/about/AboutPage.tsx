@@ -19,13 +19,14 @@ export function AboutPage() {
   const navigate = useNavigate();
 
   function goBack() {
-    navigate(-1);
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate("/", { replace: true });
   }
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        navigate(-1);
+        goBack();
       }
     }
 
@@ -40,10 +41,12 @@ export function AboutPage() {
     <main className={styles.page}>
       <button
         className={styles.backButton}
+        aria-label="Вернуться в FinSight"
         type="button"
         onClick={goBack}
       >
         <kbd>Esc</kbd>
+        <span>Вернуться в FinSight</span>
       </button>
 
       <div className={`${styles.agent} ${styles.codex}`}>
@@ -83,10 +86,7 @@ export function AboutPage() {
       </div>
 
       <section className={styles.author}>
-        <img
-            className = {styles.brandImage} 
-            src = {BrandImage} 
-            alt="BrandImage" />
+        <img className={styles.brandImage} src={BrandImage} alt="" />
         <span className={styles.label}>
           FinSight
         </span>
@@ -94,7 +94,7 @@ export function AboutPage() {
         <h1>Maksim Asandi</h1>
 
         <p>
-          Brr brrr brruh
+          Финансовая аналитика для команд. От загрузки выписки до отчёта.
         </p>
 
         <time dateTime="2026-11-12">

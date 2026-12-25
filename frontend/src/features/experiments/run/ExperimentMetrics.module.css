@@ -1,0 +1,14 @@
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 18px 0; }
+.metrics div { display: flex; flex-direction: column; padding: 14px; border-radius: 10px; background: var(--bg); }
+.metrics dt { flex: 1; color: var(--muted); font-size: 13px; }
+.metrics dd { margin: 6px 0 0; font-size: 20px; font-weight: 650; overflow-wrap: anywhere; }
+.confusion { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 24px; }
+.confusion p { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); }
+.confusion strong { color: var(--text); white-space: nowrap; }
+.details { margin-top: 16px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.details p { margin-top: 10px; }
+.chart { margin: 15px 0 0; max-width: 520px; }
+.chart svg { display: block; width: 100%; height: 110px; color: var(--accent); background: var(--bg); margin-top: 8px; }
+.chart div { display: flex; justify-content: space-between; font-size: 12px; }
+@media (max-width: 560px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .metrics dd { font-size: 17px; } }

@@ -1,26 +1,30 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.orm import Session
 
 from .models import Organization
+from .repository import list_events
 from .service import (
     register_organization, 
     search_organization, 
     list_my_organizations,
     organization_members,
     add_new_member,
+    require_owner,
+    change_member,
+    update_organization,
 )
 from .schemas import (
     OrganizationCreateRequest, 
     OrganizationResponse, 
     OrganizationMemberResponse,
-    AddMemberRequest
+    AddMemberRequest, OrganizationUpdateRequest, MemberRoleRequest, AuditEventResponse,
 )
 
 from ..auth.dependencies import get_current_user
 from ..database.session import get_session
 from ..users.models import User
 
-router = APIRouter(prefix="/organizations", tags=["Oraganizations"])
+router = APIRouter(prefix="/organizations", tags=["Organizations"])
 
 
 @router.get(
@@ -62,6 +66,7 @@ def list_members(
             name=member.user.name,
             second_name=member.user.second_name,
             role=member.role,
+            joined_at=member.joined_at,
         )
         for member in members
     ]
@@ -104,12 +109,46 @@ def add_member(
         name=member.user.name,
         second_name=member.user.second_name,
         role=member.role,
+        joined_at=member.joined_at,
     )
 
-@router.patch("/{id}")
-def update_organization():
-    pass
+@router.patch("/{organization_id}", response_model=OrganizationResponse)
+def edit_organization(
+    organization_id: int,
+    data: OrganizationUpdateRequest,
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
+    return update_organization(db, current_user.id, organization_id, data)
 
 
+@router.patch("/{organization_id}/members/{member_id}", status_code=204)
+def edit_member(
+    organization_id: int,
+    member_id: int,
+    data: MemberRoleRequest,
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+) -> None:
+    change_member(db, current_user.id, organization_id, member_id, data.role)
 
 
+@router.delete("/{organization_id}/members/{member_id}", status_code=204)
+def remove_member(
+    organization_id: int,
+    member_id: int,
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+) -> None:
+    change_member(db, current_user.id, organization_id, member_id, None)
+
+
+@router.get("/{organization_id}/events", response_model=list[AuditEventResponse])
+def events(
+    organization_id: int,
+    limit: int = Query(30, ge=1, le=100),
+    db: Session = Depends(get_session),
+    current_user: User = Depends(get_current_user),
+):
+    require_owner(db, current_user.id, organization_id)
+    return list_events(db, organization_id, limit)

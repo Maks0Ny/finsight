@@ -72,4 +72,6 @@ Thumbs.db
 Desktop.ini
 
 # Локальные ML-датасеты
-ml/data/raw/*.csv
+ml/data/raw/**/*.csv
+ml/data/raw/**/*.xml
+/output/*.zip

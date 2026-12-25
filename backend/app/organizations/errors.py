@@ -14,3 +14,13 @@ class OrganizationForbiddenError(AppError):
 class OrganizationNotFoundError(AppError):
     status_code = 404
     detail = "Organization not found"
+
+
+class MembershipAlreadyExistsError(AppError):
+    status_code = 409
+    detail = "User is already a member"
+
+
+class MembershipNotFoundError(AppError):
+    status_code = 404
+    detail = "Участник не найден."

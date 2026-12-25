@@ -1,10 +1,10 @@
 from typing import Literal
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 
 class LoginRequest(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=1, max_length=100)
 
 
 class TokenResponse(BaseModel):
@@ -15,4 +15,4 @@ class TokenResponse(BaseModel):
     
     
 class RefreshRequest(BaseModel):
-    refresh_token: str
+    refresh_token: str = Field(min_length=1, max_length=256)

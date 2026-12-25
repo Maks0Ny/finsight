@@ -1,66 +1,34 @@
-
 import { NavLink } from "react-router";
-import { 
-    mainNavigation,
-    secondaryNavigation,
-} from "./sidebarNavigation"
-
+import { Icon } from "../../../../shared/ui/Icon/Icon";
+import { mainNavigation, secondaryNavigation, type SidebarNavigationItem } from "./sidebarNavigation";
 import styles from "./AppSidebar.module.css";
 
-export function AppSidebar() {
+type SidebarProps = { open: boolean; onClose: () => void };
 
-    type LinkClassData = {
-        isActive: boolean;
-    }
-
-    function getLinkClass(data: LinkClassData) {
-        if (data.isActive) {
-            return styles.link + " " + styles.active;
-        }
-            return styles.link;
-        }
-
+export function AppSidebar({ open, onClose }: SidebarProps) {
+  function renderLink(item: SidebarNavigationItem) {
     return (
-        <aside className={styles.sidebar}>
-            <nav
-                className = {styles.mainNavigation}
-                aria-label="Основная навигация"
-            >
-                {mainNavigation.map((item) => (
-                    <NavLink
-                        className={getLinkClass}
-                        key={item.path} 
-                        to={item.path}
-                    >
-                        <span className={styles.icon}>
-                            O
-                        </span>
-                        <span>
-                            {item.label}
-                        </span>
-                    </NavLink>    
-                ))}
-            </nav>
-            <nav
-                className = {styles.secondaryNavigation}
-                aria-label="Дополнительная навигация"
-            >
-                {secondaryNavigation.map((item) => (
-                <NavLink
-                    className = {getLinkClass}
-                    key={item.path}
-                    to={item.path}
-                >
-                    <span className={styles.icon}>
-                        ○
-                    </span>
+      <NavLink key={item.path} to={item.path} onClick={onClose}
+        className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>
+        <Icon name={item.icon} />
+        {item.label}
+      </NavLink>
+    );
+  }
 
-                    <span>
-                        {item.label}
-                    </span>
-                </NavLink>
-                ))}
-            </nav>
-        </aside>
-    )
+  return (
+    <>
+      {open && <button type="button" className={styles.overlay} onClick={onClose}
+        tabIndex={-1} aria-label="Скрыть меню" />}
+      <aside className={`${styles.sidebar} ${open ? styles.open : ""}`} id="app-navigation">
+        <nav aria-label="Основная навигация">{mainNavigation.map(renderLink)}</nav>
+        <nav aria-label="Дополнительная навигация">
+          {secondaryNavigation.map(renderLink)}
+          <NavLink className={`${styles.link} ${styles.mobileAbout}`} onClick={onClose} to="/about">
+            <Icon name="info" />О нас
+          </NavLink>
+        </nav>
+      </aside>
+    </>
+  );
 }

@@ -6,8 +6,8 @@ from .schemas import LoginRequest, TokenResponse
 from .errors import InvalidCredentialsError, InvalidRefreshTokenError
 from .security import verify_password, create_access_token, create_refresh_token, hash_refresh_token
 
-from ..users.repository import get_user_by_email, get_user_by_id
-from .repository import add_auth_session, consume_auth_session
+from ..users.repository import get_user_by_email
+from .repository import add_auth_session, consume_auth_session, lock_refresh_user
 
 
 def create_token_pair(
@@ -15,10 +15,9 @@ def create_token_pair(
     user_id: int,
     now: datetime,
 ) -> TokenResponse:
-    access_token = create_access_token(user_id)
     refresh_token = create_refresh_token()
     
-    add_auth_session(
+    auth_session = add_auth_session(
         session=session,
         user_id=user_id,
         token_hash=hash_refresh_token(refresh_token),
@@ -26,7 +25,7 @@ def create_token_pair(
     )
     
     return TokenResponse(
-        access_token=access_token,
+        access_token=create_access_token(user_id, auth_session.id),
         refresh_token=refresh_token,
     )
 
@@ -38,13 +37,8 @@ def refresh_tokens(
     now_time = datetime.now(timezone.utc)
     
     token_hash = hash_refresh_token(old_refresh_token)
-    user_id = consume_auth_session(session, token_hash, now_time)
-    
-    if user_id is None:
-        raise InvalidRefreshTokenError
-    
-    user = get_user_by_id(session, user_id)
-    if user is None:
+    user = lock_refresh_user(session, token_hash, now_time)
+    if user is None or consume_auth_session(session, token_hash, now_time) != user.id:
         raise InvalidRefreshTokenError()
 
     tokens = create_token_pair(session, user.id, now_time)
@@ -58,7 +52,7 @@ def login_user(
     data: LoginRequest
 ) -> TokenResponse:
     
-    user = get_user_by_email(session, data.email)
+    user = get_user_by_email(session, data.email, lock=True)
     
     if user is None or not verify_password(data.password, user.password_hash):
         raise InvalidCredentialsError()

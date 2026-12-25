@@ -1,0 +1,8 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(170px, 1fr) auto;
+  align-items: end;
+  gap: 15px;
+}
+.form + p { margin-top: 16px; }
+@media (max-width: 990px) { .form { grid-template-columns: minmax(0, 1fr); } }

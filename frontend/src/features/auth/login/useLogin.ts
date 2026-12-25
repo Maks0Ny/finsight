@@ -18,27 +18,23 @@ export function useLogin() {
     setIsLoading(true);
     setError("");
 
-    try 
-    {
+    try {
       const tokens = await loginUser(data);
       saveAuthTokens(tokens, remember);
       return tokens;
-    } 
-    catch (loginError) {
-      if (
-        loginError instanceof ApiError &&
-        loginError.status === 401
-      ) 
-      {
+    } catch (loginError) {
+      if (loginError instanceof ApiError && loginError.status === 401) {
         setError(LOGIN_ERRORS.invalidCredentials);
-      } 
-      else {
+      } else if (loginError instanceof ApiError && loginError.status === 422) {
+        setError("Проверьте адрес электронной почты");
+      } else if (loginError instanceof TypeError || (loginError instanceof ApiError && loginError.status >= 500)) {
+        setError(LOGIN_ERRORS.serverUnavailable);
+      } else {
         setError(LOGIN_ERRORS.unknown);
       }
 
       return null;
-    } 
-    finally {
+    } finally {
       setIsLoading(false);
     }
   }

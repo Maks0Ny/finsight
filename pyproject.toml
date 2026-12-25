@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "ml/tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["backend/app", "ml"]
+branch = true
+omit = ["ml/tests/*"]
+
+[tool.coverage.report]
+include_namespace_packages = true
+precision = 2

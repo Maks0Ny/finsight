@@ -3,10 +3,11 @@ from sqlalchemy.orm import sessionmaker, Session
 from backend.app.core.config import settings
 from collections.abc import Iterator
 
-# Создание подключения к базе данных c логгирвоанием SQL-запросов
+# Параметры массовой вставки содержат финансовые данные, их не пишем в лог.
 engine = create_engine(
-    settings.db_url(), 
-    echo=True,
+    settings.db_url(),
+    echo=False,
+    hide_parameters=True,
     pool_pre_ping=True,
 )
 

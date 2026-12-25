@@ -1,24 +1,30 @@
-# API
-fastapi
-uvicorn[standard]
-python-multipart
+# FastAPI и приём файлов
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+python-multipart==0.0.32
 
-# Database and migrations
-sqlalchemy
-alembic
-psycopg[binary]
+# Модели NumPy, часовые пояса и курсы валют
+numpy==2.5.5
+tzdata==2026.4
+httpx==0.28.1
 
-# Authentication
-PyJWT
-pwdlib[argon2]
+# Клиент Redis для отдельного процесса воркера
+redis==7.4.1
 
-# Validation and configuration
-pydantic
-pydantic[email]
-pydantic-settings
-python-dotenv
+# PostgreSQL и миграции
+sqlalchemy==2.0.54
+alembic==1.20.0
+psycopg[binary]==3.3.5
 
-# Testing
-pytest
-pytest-cov
-httpx
+# Авторизация
+PyJWT==2.14.0
+pwdlib[argon2]==0.3.1
+
+# Валидация и настройки
+pydantic[email]==2.13.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.3
+
+# Тесты
+pytest==9.1.1
+pytest-cov==7.1.0

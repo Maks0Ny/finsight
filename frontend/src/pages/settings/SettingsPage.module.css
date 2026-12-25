@@ -1,0 +1,8 @@
+.page { max-width: 840px; }
+.list { display: grid; grid-template-columns: minmax(145px, 33%) minmax(0, 1fr); gap: 14px; margin: 0 0 20px; }
+.list dt { color: var(--muted); }
+.list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 550px) {
+  .list { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .list dt:not(:first-child) { margin-top: 12px; }
+}

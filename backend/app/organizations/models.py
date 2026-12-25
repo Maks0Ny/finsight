@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.app.database.base import Base
 from sqlalchemy import (
+    BigInteger,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -120,17 +121,17 @@ class OrganizationMembership(Base):
             "role IN ('owner', 'analyst', 'viewer')",
             name="ck_membership_role",
         ),
-        Index("ix_memberships_user_id", "user_id"),
+        Index("ix_memberships_user_status_organization", "user_id", "status", "organization_id"),
     )
 
     id: Mapped[int] = mapped_column(Identity(), primary_key=True)
 
     organization_id: Mapped[int] = mapped_column(
-        ForeignKey("organizations.id", ondelete="CASCADE"),
+        ForeignKey("organizations.id"),
         nullable=False,
     )
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        ForeignKey("users.id"),
         nullable=False,
     )
 
@@ -144,6 +145,29 @@ class OrganizationMembership(Base):
         nullable=False,
     )
 
+    # История участия. Эти поля есть и в исходной локальной базе.
+    created_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    role_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    role_changed_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    disabled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    disabled_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    disable_reason_code: Mapped[str | None] = mapped_column(String(80))
+    membership_version: Mapped[int] = mapped_column(server_default="0")
+
     # Удобный доступ к связанным Python-объектам.
     organization: Mapped["Organization"] = relationship()
-    user: Mapped[User] = relationship()
+    user: Mapped[User] = relationship(foreign_keys=[user_id])
+
+
+class AuditEvent(Base):
+    __tablename__ = "audit_events"
+    __table_args__ = (Index("ix_audit_organization", "organization_id", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Identity(), primary_key=True)
+    organization_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"))
+    actor_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    action: Mapped[str] = mapped_column(String(64))
+    resource_id: Mapped[int] = mapped_column(BigInteger)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

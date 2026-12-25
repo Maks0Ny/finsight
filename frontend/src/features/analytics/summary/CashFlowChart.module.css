@@ -1,0 +1,34 @@
+.chart { display: flex; flex-direction: column; }
+.legend, .legend span { display: flex; align-items: center; gap: 20px; font-size: 13px; color: var(--muted); }
+.legend span { gap: 7px; }
+.legend span::before { content: ""; height: 9px; width: 9px; border-radius: 50%; background: var(--blue); }
+.legend span + span::before { background: var(--warning); }
+.frame { display: grid; flex: 1; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 12px; margin: 24px 0 0; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scale { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; line-height: 1; margin-block: -5px; }
+.plot { min-height: 202px; position: relative; cursor: crosshair; }
+.plot svg { position: absolute; width: 100%; height: 100%; overflow: visible; }
+.plot path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.dates { display: flex; gap: 4px; justify-content: space-between; grid-column: 2; }
+.dates span { white-space: nowrap; }
+.dates span:only-child { margin-inline: auto; }
+.cursor { position: absolute; top: 0; height: 100%; border-left: 1px dashed var(--muted); pointer-events: none; }
+.cursor i { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); border: 2px solid var(--surface); transform: translate(-55%, -50%); }
+.cursor i + i { background: var(--warning); }
+.tooltip {
+  position: absolute;
+  top: 6px;
+  max-width: 100%;
+  width: 168px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--control);
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.tooltip span { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
+@media (max-width: 500px) { .dates span:nth-child(2):not(:last-child), .dates span:nth-child(4):not(:last-child) { display: none; } }
+@media (max-width: 385px) { .dates span:not(:first-child, :last-child) { display: none; } .legend { gap: 10px; flex-wrap: wrap; } }

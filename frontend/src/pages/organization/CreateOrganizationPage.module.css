@@ -1,0 +1,10 @@
+.page {
+  max-width: 620px;
+  margin: clamp(0px, 5vh, 60px) auto;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 18px 4px;
+}

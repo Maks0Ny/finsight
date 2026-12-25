@@ -1,0 +1,12 @@
+.form { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 10px; padding: 18px var(--gutter); border-top: 1px solid var(--line); }
+.form p { flex-basis: 100%; order: 2; }
+.filters { display: flex; gap: 10px; flex: 1 1 540px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.filters input { flex: 2 1 190px; }
+.filters select { flex: 1 1 118px; max-width: 240px; text-overflow: ellipsis; }
+.more:not([hidden]) { display: grid; flex-basis: 100%; order: 1; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
+@media (max-width: 650px) {
+  .filters input { width: 100%; flex-basis: 100%; }
+  .filters select { max-width: 100%; }
+  .form button { flex: auto; min-width: 90px; }
+  .more:not([hidden]) { order: 0; grid-template-columns: minmax(0, 1fr); }
+}

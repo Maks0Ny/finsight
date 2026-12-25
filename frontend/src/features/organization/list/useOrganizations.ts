@@ -1,68 +1,38 @@
-import {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
-
-import type {
-  Organization,
-} from "../../../entities/organization/organization.types";
-
-import {
-  getOrganizationList,
-} from "./organizationList.api";
-
-import {
-  getOrganizationListError,
-} from "./organization.errors";
+import { useEffect, useState } from "react";
+import type { Organization } from "../../../entities/organization/organization.types";
+import { getOrganizationList } from "./organizationList.api";
+import { getOrganizationListError } from "./organization.errors";
 
 export function useOrganizations() {
-  const [
-    organizations,
-    setOrganizations,
-  ] = useState<Organization[]>([]);
-
-  const [
-    isLoading,
-    setIsLoading,
-  ] = useState(true);
-
-  const [
-    error,
-    setError,
-  ] = useState("");
-
-  const loadOrganizations = useCallback(
-    async function () {
-      setIsLoading(true);
-      setError("");
-
-      try {
-        const receivedOrganizations =
-          await getOrganizationList();
-
-        setOrganizations(receivedOrganizations);
-      } catch (loadError) {
-        setOrganizations([]);
-
-        setError(
-          getOrganizationListError(loadError),
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [],
-  );
+  const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    void loadOrganizations();
-  }, [loadOrganizations]);
+    const controller = new AbortController();
+    setIsLoading(true);
+    setError("");
 
-  return {
-    organizations,
-    isLoading,
-    error,
-    reload: loadOrganizations,
-  };
+    getOrganizationList(controller.signal)
+      .then(result => {
+        if (!controller.signal.aborted) setOrganizations(result);
+      })
+      .catch(error => {
+        if (!controller.signal.aborted) setError(getOrganizationListError(error));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [refreshKey]);
+
+  function append(organization: Organization) {
+    setOrganizations(current =>
+      [...current.filter(item => item.id !== organization.id), organization].sort((a, b) => a.name.localeCompare(b.name, "ru")),
+    );
+  }
+
+  return { organizations, isLoading, error, append, reload: () => setRefreshKey(key => key + 1) };
 }

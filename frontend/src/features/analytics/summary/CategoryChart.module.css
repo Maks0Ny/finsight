@@ -1,0 +1,15 @@
+.list { display: grid; gap: 12px; }
+.category { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; font-size: 14px; align-items: center; }
+.category a, .category span { color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.category strong { font-weight: 600; grid-column: 2; text-align: right; overflow-wrap: anywhere; max-width: 150px; }
+.category small { font-size: 12px; color: var(--muted); text-align: right; }
+.track { grid-column: 1; height: 7px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.track div { height: 100%; border-radius: 5px; background-color: var(--blue); }
+.category:nth-child(2) .track div { background-color: var(--success); }
+.category:nth-child(3) .track div { background-color: var(--purple); }
+.category:nth-child(4) .track div { background-color: var(--warning); }
+.category:nth-child(5) .track div { background-color: var(--muted); }
+@media (max-width: 400px) {
+  .category { font-size: 13px; gap: 4px 8px; }
+  .category strong { max-width: 110px; }
+}

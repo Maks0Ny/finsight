@@ -11,6 +11,10 @@ export function validateRegisterForm(
     return "Введите фамилию";
   }
 
+  if (!values.email.trim()) {
+    return "Введите рабочую почту";
+  }
+
   if (values.password.length < 8) {
     return "Пароль должен содержать минимум 8 символов";
   }

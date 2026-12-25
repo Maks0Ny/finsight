@@ -1,90 +1,55 @@
-.wrapper {
-  position: relative;
-}
-
+.wrapper { position: relative; min-width: 0; }
 .button {
-  min-width: 280px;
-  height: 44px;
-  padding: 0 14px;
-
   display: flex;
   align-items: center;
-  gap: 11px;
-
-  color: #e7eef5;
-  background-color: #0a1d2d;
-
-  border: 1px solid #31546d;
-  border-radius: 10px;
-
-  font: inherit;
-  cursor: pointer;
-}
-
-.button:hover {
-  background-color: #0d2538;
-  border-color: #407798;
-}
-
-.icon {
-  color: #8fb7d4;
-  font-size: 20px;
-}
-
-.name {
-  overflow: hidden;
-  flex: 1;
-
-  text-align: left;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
+  gap: 10px;
+  max-width: 100%;
+  width: clamp(185px, 21vw, 320px);
+  height: 41px;
+  padding: 0 12px;
   font-size: 14px;
   font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--control);
+  background: var(--surface);
+  border-radius: 9px;
 }
-
-.chevron {
-  color: #91a9bb;
-  font-size: 17px;
-}
-
+.name { min-width: 0; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: left; }
+.button:hover, .button[aria-expanded="true"] { border-color: var(--blue); }
 .menu {
   position: absolute;
-  z-index: 100;
-
-  top: calc(100% + 10px);
+  z-index: 20;
+  top: calc(100% + 11px);
   left: 0;
-
-  min-width: 100%;
-  padding: 8px;
-
-  background-color: #0a1d2d;
-
-  border: 1px solid #31546d;
+  width: max(100%, 265px);
+  background: var(--surface-raised);
+  border: 1px solid var(--control);
   border-radius: 12px;
-
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow);
+  padding: 8px;
+  font-size: 14px;
 }
-
+.menu p { padding: 12px; color: var(--muted); }
+.list { max-height: 48vh; overflow-y: auto; }
 .menu button {
-  width: 100%;
-  min-height: 40px;
-  padding: 9px 11px;
-
-  color: #c8d7e3;
-  background: transparent;
-
-  border: none;
-  border-radius: 8px;
-
-  font: inherit;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
   text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  gap: 8px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.list button { justify-content: space-between; }
+.list button[aria-pressed="true"], .menu button:hover { color: var(--accent); background: var(--tint); }
+.menu small { display: block; font-size: 12px; color: var(--muted); }
+.create { margin-top: 6px; color: var(--accent); font-weight: 600; }
 
-  cursor: pointer;
+@media (max-width: 760px) {
+  .wrapper { flex: 1; }
+  .button { width: 100%; padding: 0 9px; gap: 6px; font-size: 13px; }
+  .menu { position: fixed; top: 62px; left: 12px; width: calc(100% - 24px); }
 }
 
-.menu button:hover {
-  color: #ffffff;
-  background-color: rgba(33, 139, 255, 0.14);
-}
+@media (max-width: 500px) { .button svg:first-child { display: none; } }
